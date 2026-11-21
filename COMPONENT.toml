@@ -1,16 +1,16 @@
 [component]
 name = "SigmaOS-tools-omasnap"
 tier = 2
-stability = "scaffold"
+stability = "beta"
 language = "rust"
 description = "SigmaOS Tools omasnap - Wayland screenshot utility (omacom/omasnap parity)"
-upstream = []
+upstream = ["https://github.com/omacom/omasnap"]
 
 [contract]
-provides = ["component"]
+provides = ["capture-regions", "annotation-layer", "monitor-geometry"]
 depends_on = []
 
 [maturity]
 status = "Implemented"
-test_evidence = "Compiles and passes AAA unit tests"
+test_evidence = "cargo test: 11 tests pass (regions, annotations, capture)"
 next_milestone = "Hardware and runtime integration"

@@ -1,46 +1,29 @@
-use sigmaos_tools_omasnap::{CaptureMode, ImageFormat, ScreenshotResult, SnapEngine};
-use std::path::PathBuf;
+//! Integration tests for sigmaos-tools-omasnap.
+
+use sigmaos_tools_omasnap::*;
 
 #[test]
-fn test_fullscreen_config_aaa() {
-    // Arrange & Act
-    let cfg = SnapEngine::build_config(CaptureMode::Fullscreen, "/tmp/out.png", ImageFormat::Png);
-    // Assert
-    assert_eq!(cfg.format.extension(), "png");
-    assert!(SnapEngine::validate_config(&cfg).is_ok());
+fn test_capture_session_full() {
+    let mut s = CaptureSession::fullscreen("/tmp/shot.png");
+    s.monitor = Some(Monitor { name: "DP-1".into(), x: 0, y: 0, width: 2560, height: 1440, scale: 1.0 });
+    assert_eq!(s.capture_rect().unwrap().width, 2560);
+    assert!(s.validate().is_ok());
 }
 
 #[test]
-fn test_region_validation_aaa() {
-    // Arrange
-    let invalid = SnapEngine::build_config(
-        CaptureMode::Region {
-            x: 0,
-            y: 0,
-            width: 0,
-            height: 100,
-        },
-        "/tmp/out.png",
-        ImageFormat::Png,
-    );
-    // Act & Assert
-    assert!(SnapEngine::validate_config(&invalid).is_err());
+fn test_annotation_workflow() {
+    let mut layer = AnnotationLayer::default();
+    layer.add(Annotation::rect(Rect { x: 10, y: 10, width: 100, height: 80 }, false));
+    layer.add(Annotation::arrow(Point { x: 0, y: 0 }, Point { x: 50, y: 50 }));
+    layer.add(Annotation::text_at(Point { x: 20, y: 20 }, "note"));
+    assert_eq!(layer.count(), 3);
+    // Topmost at (20,20) is the text or rect — check it hits something.
+    assert!(layer.top_at(Point { x: 20, y: 20 }).is_some());
 }
 
 #[test]
-fn test_capture_history_aaa() {
-    // Arrange
-    let mut engine = SnapEngine::new();
-    let res = ScreenshotResult {
-        path: PathBuf::from("/tmp/shot.png"),
-        width: 1920,
-        height: 1080,
-        format: ImageFormat::Png,
-        file_size_bytes: 4096,
-    };
-    // Act
-    engine.record_capture(res);
-    // Assert
-    assert_eq!(engine.history_count(), 1);
-    assert_eq!(engine.last_capture().unwrap().width, 1920);
+fn test_monitor_hit() {
+    let m = Monitor { name: "HDMI".into(), x: 1920, y: 0, width: 1920, height: 1080, scale: 1.0 };
+    assert!(m.contains(Point { x: 2000, y: 500 }));
+    assert!(!m.contains(Point { x: 100, y: 500 }));
 }
