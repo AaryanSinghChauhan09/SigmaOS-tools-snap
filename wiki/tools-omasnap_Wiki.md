@@ -1,18 +1,18 @@
-# SigmaOS-SigmaOS-tools-omasnap Component Wiki
+# SigmaOS-tools-omasnap Component Wiki
 
 ## Overview
-SigmaOS-SigmaOS-tools-omasnap provides SigmaOS Tools omasnap - Wayland screenshot utility (omacom/omasnap parity) for the SigmaOS operating system. It demonstrates the subsystem and integration within the SigmaOS ecosystem, following the principles of clear abstraction and deterministic initialization.
+SigmaOS-tools-omasnap provides component for the SigmaOS operating system. It demonstrates the subsystem and integration within the SigmaOS ecosystem, following the principles of clear abstraction and deterministic initialization.
 
 ## Principles
-- Single Responsibility
-- SigmaOS-tools-omasnap Abstraction
-- Fail-Fast on SigmaOS-tools-omasnap Initialization Errors
-- Deterministic SigmaOS-tools-omasnap Setup
-- Clear Abstraction Over SigmaOS-tools-omasnap APIs
-- Composition over Inheritance for SigmaOS-tools-omasnap extensions
+- **Single Responsibility**: Each component has a single well-defined purpose
+- **SigmaOS-tools-omasnap Abstraction**: Clear abstraction over the component's APIs and functionality
+- **Fail-Fast on SigmaOS-tools-omasnap Initialization Errors**: Fail-fast principle for initialization errors
+- **Deterministic SigmaOS-tools-omasnap Setup**: Deterministic initialization and configuration
+- **Clear Abstraction Over SigmaOS-tools-omasnap APIs**: Well-defined, clear APIs
+- **Composition over Inheritance for SigmaOS-tools-omasnap extensions**: Use composition patterns for extensions
 
 ## Architecture
-SigmaOS-SigmaOS-tools-omasnap follows a SigmaOS-tools-omasnap pattern:
+SigmaOS-tools-omasnap follows a SigmaOS-tools-omasnap pattern:
 - **SigmaOS-tools-omasnap Core**: Provides SigmaOS-tools-omasnap support, SigmaOS-tools-omasnap management, and SigmaOS-tools-omasnap tracking
 - **Management**: Supports SigmaOS-tools-omasnap management, SigmaOS-tools-omasnap configuration, and SigmaOS-tools-omasnap lifecycle
 - **Tracking**: Supports SigmaOS-tools-omasnap status, SigmaOS-tools-omasnap tracking, and SigmaOS-tools-omasnap lifecycle
@@ -20,10 +20,10 @@ SigmaOS-SigmaOS-tools-omasnap follows a SigmaOS-tools-omasnap pattern:
 
 ## API
 The component provides the following public APIs:
--  - Manage a SigmaOS-tools-omasnap by given configuration
--  - Register a SigmaOS-tools-omasnap by given name
--  - Get SigmaOS-tools-omasnap status and SigmaOS-tools-omasnap availability
--  - Track SigmaOS-tools-omasnap management and SigmaOS-tools-omasnap tracking
+- Manage a SigmaOS-tools-omasnap by given configuration
+- Register a SigmaOS-tools-omasnap by given name
+- Get SigmaOS-tools-omasnap status and SigmaOS-tools-omasnap availability
+- Track SigmaOS-tools-omasnap management and SigmaOS-tools-omasnap tracking
 - Error types for SigmaOS-tools-omasnap failure scenarios or unsupported SigmaOS-tools-omasnap types
 
 ## Test Structure (Arrange-Act-ASSERT)
@@ -32,11 +32,8 @@ All tests follow the AAA pattern:
 2. **Act**: Execute the code under test (SigmaOS-tools-omasnap init, SigmaOS-tools-omasnap management)
 3. **Assert**: Verify the expected SigmaOS-tools-omasnap results
 
-Example:
-
-
 ## Development
-- Follows Rust best practices with 
+- Follows best practices with clear abstraction boundaries
 - SigmaOS-tools-omasnap initialization is best-effort; gracefully degrades on unsupported configurations
 - Comprehensive error types for all SigmaOS-tools-omasnap failure scenarios
 - Unit tests provided for SigmaOS-tools-omasnap management and configuration
