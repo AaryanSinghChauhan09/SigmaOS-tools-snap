@@ -12,5 +12,5 @@ depends_on = []
 
 [maturity]
 status = "Implemented"
-test_evidence = "cargo test: 11 tests pass (regions, annotations, capture)"
+test_evidence = "cargo test: 13 tests pass (capture, annotations, SVG export)"
 next_milestone = "Hardware and runtime integration"

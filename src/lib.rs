@@ -14,9 +14,11 @@
 pub mod annotate;
 pub mod capture;
 pub mod error;
+pub mod export;
 pub mod region;
 
 pub use annotate::{Annotation, AnnotationKind, AnnotationLayer, StrokeStyle};
 pub use capture::{CaptureMode, CaptureSession, OutputFormat};
 pub use error::OmasnapError;
+pub use export::{render_svg, write_svg};
 pub use region::{Monitor, Point, Rect, Region};
