@@ -1,7 +1,7 @@
 //! SigmaOS tools-omasnap component.
 //!
-//! Rust implementation of `omacom/omasnap`: native Wayland screenshot and
-//! annotation editor for Omarchy/Hyprland (upstream: C++/Quickshell).
+//! Rust implementation of `AaryanSinghChauhan09/omasnap`: native Wayland screenshot and
+//! annotation editor for SigmaOS/Hyprland (upstream: C++/Quickshell).
 //!
 //! This port implements the capture + annotation domain model: screen
 //! geometry, capture regions/modes, annotation objects (arrow, rect,

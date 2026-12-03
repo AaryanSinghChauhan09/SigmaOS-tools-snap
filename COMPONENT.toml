@@ -3,8 +3,8 @@ name = "SigmaOS-tools-omasnap"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "SigmaOS Tools omasnap - Wayland screenshot utility (omacom/omasnap parity)"
-upstream = ["https://github.com/omacom/omasnap"]
+description = "SigmaOS Tools omasnap - Wayland screenshot utility (AaryanSinghChauhan09/omasnap parity)"
+upstream = ["https://github.com/AaryanSinghChauhan09/omasnap"]
 
 [contract]
 provides = ["capture-regions", "annotation-layer", "monitor-geometry"]
