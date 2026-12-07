@@ -91,9 +91,11 @@ pub struct Monitor {
     pub name: String,
     /// Global position.
     pub x: i32,
+    /// Vertical position.
     pub y: i32,
     /// Size in pixels.
     pub width: u32,
+    /// Height in pixels.
     pub height: u32,
     /// Scale factor.
     pub scale: f64,
