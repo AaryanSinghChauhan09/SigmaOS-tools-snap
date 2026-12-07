@@ -141,7 +141,7 @@ impl CaptureSession {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::region::{rect_from_points, Point, Rect};
+    use crate::region::{rect_from_points, Point};
 
     #[test]
     fn test_fullscreen_needs_monitor() {

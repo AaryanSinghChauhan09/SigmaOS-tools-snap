@@ -5,7 +5,7 @@
 //! capture rect) so callers can composite it over the image.
 
 use crate::annotate::{Annotation, AnnotationKind, AnnotationLayer};
-use crate::region::{Point, Rect};
+use crate::region::Rect;
 
 /// Render the annotation layer to SVG markup.
 pub fn render_svg(layer: &AnnotationLayer, view: Rect) -> String {
