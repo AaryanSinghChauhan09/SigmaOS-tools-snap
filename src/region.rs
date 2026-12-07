@@ -102,7 +102,12 @@ pub struct Monitor {
 impl Monitor {
     /// Monitor rect in global coords.
     pub fn rect(&self) -> Rect {
-        Rect { x: self.x, y: self.y, width: self.width, height: self.height }
+        Rect {
+            x: self.x,
+            y: self.y,
+            width: self.width,
+            height: self.height,
+        }
     }
     /// Monitor containing a point.
     pub fn contains(&self, p: Point) -> bool {
@@ -123,12 +128,29 @@ mod tests {
 
     #[test]
     fn test_rect_intersect() {
-        let a = Rect { x: 0, y: 0, width: 100, height: 100 };
-        let b = Rect { x: 50, y: 50, width: 100, height: 100 };
+        let a = Rect {
+            x: 0,
+            y: 0,
+            width: 100,
+            height: 100,
+        };
+        let b = Rect {
+            x: 50,
+            y: 50,
+            width: 100,
+            height: 100,
+        };
         let i = a.intersect(&b).unwrap();
         assert_eq!(i.width, 50);
         assert_eq!(i.height, 50);
-        assert!(a.intersect(&Rect { x: 200, y: 200, width: 10, height: 10 }).is_none());
+        assert!(a
+            .intersect(&Rect {
+                x: 200,
+                y: 200,
+                width: 10,
+                height: 10
+            })
+            .is_none());
     }
 
     #[test]

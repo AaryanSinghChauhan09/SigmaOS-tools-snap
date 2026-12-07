@@ -94,14 +94,17 @@ impl CaptureSession {
             CaptureMode::Region => self
                 .region
                 .map(|r| r.rect)
-                .ok_or(OmasnapError::InvalidRegion("region mode but no region set".into())),
-            CaptureMode::Fullscreen => self
-                .monitor
-                .as_ref()
-                .map(|m| m.rect())
                 .ok_or(OmasnapError::InvalidRegion(
-                    "fullscreen needs monitor info".into(),
+                    "region mode but no region set".into(),
                 )),
+            CaptureMode::Fullscreen => {
+                self.monitor
+                    .as_ref()
+                    .map(|m| m.rect())
+                    .ok_or(OmasnapError::InvalidRegion(
+                        "fullscreen needs monitor info".into(),
+                    ))
+            }
             CaptureMode::Window | CaptureMode::DelayedFullscreen => {
                 Err(OmasnapError::InvalidRegion(
                     "window/delayed capture requires compositor query".into(),
@@ -138,7 +141,7 @@ impl CaptureSession {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::region::{Point, Rect, rect_from_points};
+    use crate::region::{rect_from_points, Point, Rect};
 
     #[test]
     fn test_fullscreen_needs_monitor() {
@@ -146,7 +149,12 @@ mod tests {
         assert!(s.capture_rect().is_err()); // no monitor set
         let mut s2 = s.clone();
         s2.monitor = Some(Monitor {
-            name: "eDP-1".into(), x: 0, y: 0, width: 1920, height: 1080, scale: 1.0,
+            name: "eDP-1".into(),
+            x: 0,
+            y: 0,
+            width: 1920,
+            height: 1080,
+            scale: 1.0,
         });
         let r = s2.capture_rect().unwrap();
         assert_eq!(r.width, 1920);
@@ -154,7 +162,9 @@ mod tests {
 
     #[test]
     fn test_region_capture() {
-        let reg = Region { rect: rect_from_points(Point { x: 100, y: 100 }, Point { x: 500, y: 400 }) };
+        let reg = Region {
+            rect: rect_from_points(Point { x: 100, y: 100 }, Point { x: 500, y: 400 }),
+        };
         let s = CaptureSession::region(reg, "/tmp/r.png");
         let r = s.capture_rect().unwrap();
         assert_eq!(r.width, 400);

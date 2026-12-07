@@ -22,7 +22,10 @@ pub fn render_svg(layer: &AnnotationLayer, view: Rect) -> String {
 }
 
 fn esc(s: &str) -> String {
-    s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;")
+    s.replace('&', "&amp;")
+        .replace('<', "&lt;")
+        .replace('>', "&gt;")
+        .replace('"', "&quot;")
 }
 
 fn color(c: (u8, u8, u8)) -> String {
@@ -55,7 +58,11 @@ fn render_annotation(a: &Annotation) -> String {
             )
         }
         AnnotationKind::Pen => {
-            let pts: Vec<String> = a.points.iter().map(|p| format!("{},{}", p.x, p.y)).collect();
+            let pts: Vec<String> = a
+                .points
+                .iter()
+                .map(|p| format!("{},{}", p.x, p.y))
+                .collect();
             format!(
                 "<polyline points=\"{}\" fill=\"none\" stroke=\"{}\" stroke-width=\"{}\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n",
                 pts.join(" "), stroke, sw
@@ -106,9 +113,28 @@ mod tests {
     #[test]
     fn test_render_arrow_and_rect() {
         let mut layer = AnnotationLayer::default();
-        layer.add(Annotation::arrow(Point { x: 0, y: 0 }, Point { x: 100, y: 100 }));
-        layer.add(Annotation::rect(Rect { x: 10, y: 10, width: 50, height: 50 }, false));
-        let svg = render_svg(&layer, Rect { x: 0, y: 0, width: 200, height: 200 });
+        layer.add(Annotation::arrow(
+            Point { x: 0, y: 0 },
+            Point { x: 100, y: 100 },
+        ));
+        layer.add(Annotation::rect(
+            Rect {
+                x: 10,
+                y: 10,
+                width: 50,
+                height: 50,
+            },
+            false,
+        ));
+        let svg = render_svg(
+            &layer,
+            Rect {
+                x: 0,
+                y: 0,
+                width: 200,
+                height: 200,
+            },
+        );
         assert!(svg.contains("<svg"));
         assert!(svg.contains("<line"));
         assert!(svg.contains("<rect"));
@@ -119,7 +145,15 @@ mod tests {
     fn test_text_escaping() {
         let mut layer = AnnotationLayer::default();
         layer.add(Annotation::text_at(Point { x: 5, y: 5 }, "a<b>&\"c"));
-        let svg = render_svg(&layer, Rect { x: 0, y: 0, width: 100, height: 100 });
+        let svg = render_svg(
+            &layer,
+            Rect {
+                x: 0,
+                y: 0,
+                width: 100,
+                height: 100,
+            },
+        );
         assert!(svg.contains("a&lt;b&gt;&amp;&quot;c"));
     }
 }

@@ -15,7 +15,20 @@ fn main() {
         }
     }
     match s.validate() {
-        Ok(()) => println!("omasnap: {} mode → {} ({})", match s.mode { CaptureMode::Fullscreen => "fullscreen", CaptureMode::Region => "region", CaptureMode::Window => "window", CaptureMode::DelayedFullscreen => "delayed" }, s.output, s.format.ext()),
-        Err(e) => { eprintln!("omasnap: {e}"); std::process::exit(1); }
+        Ok(()) => println!(
+            "omasnap: {} mode → {} ({})",
+            match s.mode {
+                CaptureMode::Fullscreen => "fullscreen",
+                CaptureMode::Region => "region",
+                CaptureMode::Window => "window",
+                CaptureMode::DelayedFullscreen => "delayed",
+            },
+            s.output,
+            s.format.ext()
+        ),
+        Err(e) => {
+            eprintln!("omasnap: {e}");
+            std::process::exit(1);
+        }
     }
 }

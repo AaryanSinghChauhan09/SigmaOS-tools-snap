@@ -34,7 +34,10 @@ pub struct StrokeStyle {
 
 impl Default for StrokeStyle {
     fn default() -> Self {
-        Self { color: (255, 80, 80), width: 3.0 }
+        Self {
+            color: (255, 80, 80),
+            width: 3.0,
+        }
     }
 }
 
@@ -71,7 +74,11 @@ impl Annotation {
     /// Rectangle annotation.
     pub fn rect(rect: Rect, filled: bool) -> Self {
         Self {
-            kind: if filled { AnnotationKind::RectFill } else { AnnotationKind::Rect },
+            kind: if filled {
+                AnnotationKind::RectFill
+            } else {
+                AnnotationKind::Rect
+            },
             rect: Some(rect),
             points: Vec::new(),
             text: String::new(),
@@ -87,7 +94,10 @@ impl Annotation {
             rect: None,
             points: vec![p],
             text: content.into(),
-            style: StrokeStyle { color: (255, 255, 255), width: 0.0 },
+            style: StrokeStyle {
+                color: (255, 255, 255),
+                width: 0.0,
+            },
             z: 0,
         }
     }
@@ -99,7 +109,10 @@ impl Annotation {
             rect: Some(rect),
             points: Vec::new(),
             text: String::new(),
-            style: StrokeStyle { color: (0, 0, 0), width: 0.0 },
+            style: StrokeStyle {
+                color: (0, 0, 0),
+                width: 0.0,
+            },
             z: 0,
         }
     }
@@ -175,7 +188,15 @@ mod tests {
 
     #[test]
     fn test_rect_hit() {
-        let a = Annotation::rect(Rect { x: 10, y: 10, width: 50, height: 50 }, false);
+        let a = Annotation::rect(
+            Rect {
+                x: 10,
+                y: 10,
+                width: 50,
+                height: 50,
+            },
+            false,
+        );
         assert!(a.hit(Point { x: 30, y: 30 }));
         assert!(!a.hit(Point { x: 100, y: 100 }));
     }
@@ -184,7 +205,12 @@ mod tests {
     fn test_z_order() {
         let mut layer = AnnotationLayer::default();
         layer.add(Annotation::text_at(Point { x: 0, y: 0 }, "first"));
-        layer.add(Annotation::blur(Rect { x: 0, y: 0, width: 10, height: 10 }));
+        layer.add(Annotation::blur(Rect {
+            x: 0,
+            y: 0,
+            width: 10,
+            height: 10,
+        }));
         assert_eq!(layer.items[0].text, "first");
         assert_eq!(layer.items[1].kind, AnnotationKind::Blur);
     }
