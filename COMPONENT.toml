@@ -1,5 +1,5 @@
 [component]
-name = "SigmaOS-tools-omasnap"
+name = "SigmaOS-tools-snap"
 tier = 2
 stability = "beta"
 language = "rust"

@@ -1,4 +1,4 @@
-//! Error types for the omasnap component.
+//! Error types for the tools-snap component.
 
 /// Errors in capture/annotation operations.
 #[derive(Debug, thiserror::Error)]

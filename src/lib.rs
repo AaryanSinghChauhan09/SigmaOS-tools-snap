@@ -1,4 +1,4 @@
-//! SigmaOS tools-omasnap component.
+//! SigmaOS tools-sigmaos-tools-snap component.
 //!
 //! Rust implementation of `AaryanSinghChauhan09/omasnap`: native Wayland screenshot and
 //! annotation editor for SigmaOS/Hyprland (upstream: C++/Quickshell).

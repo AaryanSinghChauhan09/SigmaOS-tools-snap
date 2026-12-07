@@ -1,6 +1,6 @@
-//! omasnap — screenshot capture CLI.
+//! sigmaos-tools-snap — screenshot capture CLI.
 
-use sigmaos_tools_omasnap::{CaptureMode, CaptureSession, OutputFormat};
+use sigmaos_tools_snap::{CaptureMode, CaptureSession, OutputFormat};
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
@@ -16,7 +16,7 @@ fn main() {
     }
     match s.validate() {
         Ok(()) => println!(
-            "omasnap: {} mode → {} ({})",
+            "sigmaos-tools-snap: {} mode → {} ({})",
             match s.mode {
                 CaptureMode::Fullscreen => "fullscreen",
                 CaptureMode::Region => "region",
@@ -27,7 +27,7 @@ fn main() {
             s.format.ext()
         ),
         Err(e) => {
-            eprintln!("omasnap: {e}");
+            eprintln!("sigmaos-tools-snap: {e}");
             std::process::exit(1);
         }
     }

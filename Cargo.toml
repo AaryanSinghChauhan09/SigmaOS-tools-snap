@@ -1,17 +1,13 @@
 [package]
-name = "sigmaos-tools-omasnap"
+name = "sigmaos-tools-snap"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
 description = "SigmaOS tools-snap component"
 
 [lib]
-name = "sigmaos_tools_omasnap"
+name = "sigmaos_tools_snap"
 path = "src/lib.rs"
-
-[[bin]]
-name = "omasnap"
-path = "src/main.rs"
 
 [dependencies]
 thiserror = "1"

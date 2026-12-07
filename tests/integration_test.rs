@@ -1,6 +1,6 @@
-//! Integration tests for sigmaos-tools-omasnap.
+//! Integration tests for sigmaos-tools-snap.
 
-use sigmaos_tools_omasnap::*;
+use sigmaos_tools_snap::*;
 
 #[test]
 fn test_capture_session_full() {
