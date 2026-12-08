@@ -44,14 +44,18 @@ fn render_annotation(a: &Annotation) -> String {
             )
         }
         AnnotationKind::Rect => {
-            let r = a.rect.unwrap();
+            let Some(r) = a.rect else {
+                return String::new();
+            };
             format!(
                 "<rect x=\"{}\" y=\"{}\" width=\"{}\" height=\"{}\" fill=\"none\" stroke=\"{}\" stroke-width=\"{}\"/>\n",
                 r.x, r.y, r.width, r.height, stroke, sw
             )
         }
         AnnotationKind::RectFill => {
-            let r = a.rect.unwrap();
+            let Some(r) = a.rect else {
+                return String::new();
+            };
             format!(
                 "<rect x=\"{}\" y=\"{}\" width=\"{}\" height=\"{}\" fill=\"{}\" fill-opacity=\"0.3\"/>\n",
                 r.x, r.y, r.width, r.height, stroke
@@ -76,14 +80,18 @@ fn render_annotation(a: &Annotation) -> String {
             )
         }
         AnnotationKind::Blur => {
-            let r = a.rect.unwrap();
+            let Some(r) = a.rect else {
+                return String::new();
+            };
             format!(
                 "<rect x=\"{}\" y=\"{}\" width=\"{}\" height=\"{}\" fill=\"#000\" fill-opacity=\"0.7\"/>\n",
                 r.x, r.y, r.width, r.height
             )
         }
         AnnotationKind::Highlight => {
-            let r = a.rect.unwrap();
+            let Some(r) = a.rect else {
+                return String::new();
+            };
             format!(
                 "<rect x=\"{}\" y=\"{}\" width=\"{}\" height=\"{}\" fill=\"#ff0\" fill-opacity=\"0.3\"/>\n",
                 r.x, r.y, r.width, r.height
