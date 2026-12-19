@@ -1,6 +1,6 @@
 ---
 name: sigmaos-tools-snap-maintenance
-description: Maintain SigmaOS-tools-snap (system): SigmaOS Tools omasnap - Wayland screenshot utility (AaryanSinghChauhan09/omasnap parity)
+description: "Maintain SigmaOS-tools-snap (system): SigmaOS Tools omasnap - Wayland screenshot utility (AaryanSinghChauhan09/omasnap parity)"
 ---
 
 # SigmaOS-tools-snap Maintenance & Parity Skill
