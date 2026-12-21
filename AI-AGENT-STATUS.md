@@ -8,11 +8,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-tools-snap
 - **Description:** SigmaOS Tools omasnap - Wayland screenshot utility (AaryanSinghChauhan09/omasnap parity)
-- **Implementation:** Rust crate — 7 source file(s), ~955 LOC
+- **Implementation:** Rust — 8 source file(s), ~1009 LOC + 1 shell script(s), ~77 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 2
 - **Last commit:** docs(readme): regenerate from component state + real CLI usage (2026-12-21)
-- **Working tree:** clean
+- **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 
