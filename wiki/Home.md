@@ -4,7 +4,7 @@ SigmaOS Tools omasnap - Wayland screenshot utility (AaryanSinghChauhan09/omasnap
 
 ## Overview
 
-`SigmaOS-tools-snap` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-tools-snap` — SigmaOS Tools omasnap - Wayland screenshot utility (AaryanSinghChauhan09/omasnap parity). It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
