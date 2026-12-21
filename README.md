@@ -6,6 +6,12 @@
 - **Tests:** `tests/` present
 - **Provides:** `capture-regions`, `annotation-layer`, `monitor-geometry`
 
+## CLI
+
+```
+usage: sigmaos-tools-snap svg <spec-file> <out.svg>
+```
+
 ## Next milestone
 
 Hardware and runtime integration
