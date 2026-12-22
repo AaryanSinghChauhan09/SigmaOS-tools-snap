@@ -4,7 +4,7 @@ SigmaOS Tools omasnap - Wayland screenshot utility (AaryanSinghChauhan09/omasnap
 
 ## Component contract
 
-- **Provides:** capture-regions, annotation-layer, monitor-geometry
+- **Provides:** `capture-regions`, `annotation-layer`, `monitor-geometry`
 - **Maturity:** Implemented
 - **Language:** rust
 
