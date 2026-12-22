@@ -3,7 +3,7 @@ name = "sigmaos-tools-snap"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS tools-snap component"
+description = "SigmaOS Tools omasnap - Wayland screenshot utility (AaryanSinghChauhan09/omasnap parity)"
 
 [lib]
 name = "sigmaos_tools_snap"
