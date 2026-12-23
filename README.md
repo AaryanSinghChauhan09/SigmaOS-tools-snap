@@ -1,6 +1,6 @@
 # SigmaOS-tools-snap
 
-- **Description:** SigmaOS Tools omasnap - Wayland screenshot utility (AaryanSinghChauhan09/omasnap parity)
+- **Description:** Wayland screenshot utility (AaryanSinghChauhan09/omasnap parity)
 - **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 7 source file(s), ~955 non-empty LOC
 - **Tests:** `tests/` present

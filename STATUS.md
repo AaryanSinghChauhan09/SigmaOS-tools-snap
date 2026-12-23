@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** SigmaOS Tools omasnap - Wayland screenshot utility (AaryanSinghChauhan09/omasnap parity)
+- **Description:** Wayland screenshot utility (AaryanSinghChauhan09/omasnap parity)
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-tools-snap` · Version `0.1.0` · Kind `component` · Category `Components`
 - **Declared Maturity:** `Implemented` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No

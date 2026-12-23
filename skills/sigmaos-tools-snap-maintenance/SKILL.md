@@ -13,7 +13,7 @@ Use this skill whenever modifying `SigmaOS-tools-snap` code, tests, manifests, o
 |-------|-------|
 | **Name** | `SigmaOS-tools-snap` |
 | **Kebab** | `tools-snap` |
-| **Description** | SigmaOS Tools omasnap - Wayland screenshot utility (AaryanSinghChauhan09/omasnap parity) |
+| **Description** | Wayland screenshot utility (AaryanSinghChauhan09/omasnap parity) |
 | **Version** | 0.1.0 |
 | **Kind** | component |
 | **Category** | Utilities |

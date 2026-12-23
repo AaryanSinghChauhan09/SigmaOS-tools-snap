@@ -3,7 +3,7 @@ name = "SigmaOS-tools-snap"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "SigmaOS Tools omasnap - Wayland screenshot utility (AaryanSinghChauhan09/omasnap parity)"
+description = "Wayland screenshot utility (AaryanSinghChauhan09/omasnap parity)"
 license = "GPL-3.0-or-later"
 upstream = ["https://github.com/AaryanSinghChauhan09/omasnap"]
 

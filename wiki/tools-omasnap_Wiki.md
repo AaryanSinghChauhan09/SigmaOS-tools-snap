@@ -1,6 +1,6 @@
 # SigmaOS-tools-snap Component Wiki
 
-SigmaOS Tools omasnap - Wayland screenshot utility (AaryanSinghChauhan09/omasnap parity)
+Wayland screenshot utility (AaryanSinghChauhan09/omasnap parity)
 
 ## Component contract
 
